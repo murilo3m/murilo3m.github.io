@@ -1,8 +1,10 @@
 import React from 'react';
-import { experience } from '../data/experience';
+import { useTranslation } from '../i18n';
 import { motion } from 'framer-motion';
 
 const Experience = () => {
+  const { t } = useTranslation();
+  const experience = t.experience.items;
   return (
     <section id="experience" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Animated background elements */}
@@ -45,7 +47,7 @@ const Experience = () => {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
-            Work Experience
+            {t.experience.title}
           </h2>
         </motion.div>
 

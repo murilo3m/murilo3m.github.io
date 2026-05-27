@@ -4,10 +4,12 @@ import { BsInstagram } from "react-icons/bs";
 
 import { ReactTyped } from 'react-typed';
 import muriloPic from '../Assets/murilo3m.png';
-import { profile } from '../data/profile';
+import { useTranslation } from '../i18n';
 import { motion } from 'framer-motion';
 
 const About = () => {
+  const { t } = useTranslation();
+  const profile = t.profile;
   return (
     <section
       id="about"
@@ -71,6 +73,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}>
             <ReactTyped
+              key={profile.titles.join('|')}
               strings={profile.titles}
               typeSpeed={50}
               backSpeed={50}

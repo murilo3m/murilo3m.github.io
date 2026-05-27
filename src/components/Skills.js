@@ -1,9 +1,10 @@
 import React from 'react';
-import { skills } from '../data/skills';
+import { useTranslation } from '../i18n';
 import { motion } from 'framer-motion';
 
 const Skills = () => {
-  const skillCategories = skills.map((c) => ({ title: c.title, skills: c.items }));
+  const { t } = useTranslation();
+  const skillCategories = t.skills.categories.map((c) => ({ title: c.title, skills: c.items }));
 
   return (
     <section id="skills" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
@@ -47,7 +48,7 @@ const Skills = () => {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
-            Technical Skills
+            {t.skills.title}
           </h2>
         </motion.div>
 

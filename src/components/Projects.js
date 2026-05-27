@@ -1,10 +1,12 @@
 import React from 'react';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
-import { projects } from '../data/projects';
+import { useTranslation } from '../i18n';
 import { motion } from 'framer-motion';
 import * as Dialog from '@radix-ui/react-dialog';
 
 const Projects = () => {
+  const { t } = useTranslation();
+  const projects = t.projects.items;
   return (
     <section id="projects" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Animated background elements */}
@@ -47,7 +49,7 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
-            Projects
+            {t.projects.title}
           </h2>
         </motion.div>
 
@@ -103,18 +105,18 @@ const Projects = () => {
                       {proj.title}
                     </motion.h3>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      <strong>Period:</strong> {proj.period}
+                      <strong>{t.projects.periodLabel}</strong> {proj.period}
                     </p>
                   </div>
                   <Dialog.Root>
                     <Dialog.Trigger asChild>
-                      <motion.button 
+                      <motion.button
                         className="inline-flex h-8 items-center rounded-md border border-border/50 px-3 text-xs bg-gradient-to-r from-primary/10 to-purple-500/10 hover:from-primary/20 hover:to-purple-500/20 text-foreground transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:scale-105"
-                        aria-label={`View details for ${proj.title}`}
+                        aria-label={t.projects.detailsAriaLabel(proj.title)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >
-                        Details
+                        {t.projects.details}
                       </motion.button>
                     </Dialog.Trigger>
                     <Dialog.Portal>
@@ -148,7 +150,7 @@ const Projects = () => {
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
                             >
-                              <FaGithub /> View Code
+                              <FaGithub /> {t.projects.viewCode}
                             </motion.a>
                           )}
                           {proj.links.demo && (
@@ -160,14 +162,14 @@ const Projects = () => {
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
                             >
-                              <FaExternalLinkAlt /> Live Demo
+                              <FaExternalLinkAlt /> {t.projects.liveDemo}
                             </motion.a>
                           )}
                         </div>
                         <Dialog.Close asChild>
                           <motion.button 
                             className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-border/50 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-300"
-                            aria-label="Close dialog"
+                            aria-label={t.projects.closeDialog}
                             whileHover={{ scale: 1.1, rotate: 90 }}
                             whileTap={{ scale: 0.9 }}
                           >
